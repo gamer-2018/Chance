@@ -2,8 +2,18 @@
 
 **Chance** is an atmospheric random-alphabet game built around one idea:
 meaning appears when random pieces align in the right order.
-
 You choose a word length and keep shuffling random letters until they match a hidden target word.
+
+<img width="1911" height="953" alt="image" src="https://github.com/user-attachments/assets/aa4f43ff-6870-4123-8fa4-b85470f1e49d" />
+
+---
+
+<img width="1311" height="953" alt="image" src="https://github.com/user-attachments/assets/0256e836-55f1-4a94-a81a-69ae1c3a6fb2" />
+
+---
+
+<img width="1199" height="956" alt="image" src="https://github.com/user-attachments/assets/94254efd-5d3b-41f5-b281-953bce2b7581" />
+
 
 ---
 
