@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chance</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="spaceBg" aria-hidden="true"></div>
+    <section class="welcome-screen" id="welcomeScreen" aria-label="welcome">
+      <div class="welcome-inner">
+        <h2 class="welcome-title">CHANCE</h2>
+        <p class="welcome-subtitle">A Journey Through Atomic Existence</p>
+
+        <div class="welcome-story">
+          <p>Before you were born, did you remember anything?</p>
+          <p>You were atoms scattered across the universe.</p>
+          <p>Stardust. Water. Earth. Air.</p>
+          <p>Then, by pure chance, they aligned.</p>
+          <p>And you became conscious.</p>
+        </div>
+
+        <p class="welcome-highlight">This is your story. This is everyone's story.</p>
+        <button class="welcome-btn" id="beginCycleBtn" type="button">BEGIN THE CYCLE</button>
+      </div>
+    </section>
+    <main class="wrap">
+      <header class="header">
+        <div>
+          <h1 class="title">Chance</h1>
+          <p class="tagline">Each letter is an atom. Meaning appears when chance aligns.</p>
+        </div>
+        <div class="pill" aria-label="status pill">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+      </header>
+
+      <section class="card" aria-label="game">
+        <div class="row">
+          <div class="control">
+            <label for="length">Length</label>
+            <input id="length" type="number" inputmode="numeric" min="2" max="12" value="4" />
+          </div>
+
+          <div class="control span2">
+            <label for="targetMode">Target</label>
+            <div class="segmented" role="tablist" aria-label="target mode">
+              <button id="modeBuiltIn" class="seg active" type="button" aria-selected="true">
+                Pick for me
+              </button>
+              <button id="modeCustom" class="seg" type="button" aria-selected="false">I choose</button>
+            </div>
+          </div>
+
+          <div class="control span3">
+            <label for="source">Word source</label>
+            <div class="inputRow">
+              <select id="source">
+                <option value="api">Dictionary API (huge)</option>
+                <option value="builtIn">Built-in list (fast)</option>
+              </select>
+              <button id="refreshPool" class="btn ghost" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="control span3" id="builtInWrap">
+            <label for="builtInWord">Word (for built-in source)</label>
+            <div class="inputRow">
+              <select id="builtInWord"></select>
+              <button id="newWord" class="btn ghost" type="button" title="Pick a new target word">
+                New
+              </button>
+            </div>
+          </div>
+
+          <div class="control span3 hidden" id="customWrap">
+            <label for="customWord">Word</label>
+            <input
+              id="customWord"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Type a word…"
+              maxlength="12"
+            />
+          </div>
+        </div>
+
+        <div class="display" aria-label="current letters">
+          <div class="letters" id="letters" aria-live="polite">----</div>
+          <div class="atoms" id="atoms" aria-hidden="true"></div>
+          <div class="sub">
+            <span><strong id="attempts">0</strong> attempts</span>
+            <span class="sep">•</span>
+            <span>chance: <strong id="chance">1 / 456,976</strong></span>
+            <span class="sep">•</span>
+            <span>expected: <strong id="expected">456,976</strong></span>
+            <span class="sep">•</span>
+            <span>word pool: <strong id="poolSize">-</strong></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="shuffle" class="btn primary" type="button">Shuffle</button>
+          <button id="reset" class="btn" type="button">Reset</button>
+          <div class="spacer"></div>
+          <button id="auto" class="btn ghost" type="button" aria-pressed="false" title="Auto-shuffle">
+            Auto: Off
+          </button>
+        </div>
+
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-label="probability concept">
+        <h2 class="h2">Chance, atoms, consciousness</h2>
+        <p class="muted">
+          In this model, each alphabet is like a basic particle. Alone, it has shape but no whole meaning.
+          A specific arrangement creates a word. That is the metaphor for life: same matter, different pattern.
+        </p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metricLabel">Random combinations</div>
+            <div class="metricValue" id="combos">456,976</div>
+          </div>
+          <div class="metric">
+            <div class="metricLabel">One hit probability</div>
+            <div class="metricValue" id="hitProb">0.000219%</div>
+          </div>
+          <div class="metric">
+            <div class="metricLabel">Metaphor</div>
+            <div class="metricValue">“You” is a rare arrangement</div>
+          </div>
+        </div>
+        <p class="muted humanLine" id="humanChanceLine">
+          The word "Human" chances is this (1 / 11,881,376), this is how random and rare you and me are.
+        </p>
+      </section>
+
+      <section class="card" aria-label="about">
+        <h2 class="h2">About (why “Forever”)</h2>
+        <p class="muted">
+          This game is a small metaphor: random letters feel meaningless until they land in a specific
+          order and become a word. In the same way, we are made from the same atoms and systems,
+          arranged into different forms—human, animal, sea, sky—yet still part of one loop.
+        </p>
+        <p class="muted">
+          What we eat once lived. One day we will die, and our matter returns—consumed, recycled,
+          moved onward. Like stardust becoming planet, becoming water, becoming life, becoming you.
+          The universe keeps rearranging the same pieces: different shapes, same source.
+        </p>
+        <details class="details">
+          <summary>Behind story (expanded)</summary>
+          <div class="detailsBody">
+            <p class="muted">
+              Before birth, we don’t remember. In early years, memory is faint. Later, some moments
+              stay—especially painful ones. To me, consciousness feels like a “complete set”: when the
+              parts reach a certain balance, a self appears. When that balance breaks (death), the “word”
+              breaks back into letters—atoms moving on into other forms.
+            </p>
+            <p class="muted">
+              This is my personal understanding, not a claim of certainty: the loop continues, but “me” as
+              a specific arrangement may not. The pieces remain, forever.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <span class="muted">Tip: Enter/Space = Shuffle, R = Reset. Scrollbar is hidden but scrolling still works.</span>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
